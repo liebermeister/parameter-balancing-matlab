@@ -1,4 +1,5 @@
 !!SBtab TableID='Parameter' TableType='Quantity' Document='E. coli central carbon metabolism - unbalanced kinetic data' SBtabVersion='1.1' StandardConcentration='1mM'						
+% Note (2026-11-22, later): TIM_R01015 kcat values replaced by E. coli literature values: product kcat (GAP -> DHAP) 4500 -> 9000 1/s (Alvarez et al. 1998; 4500 was a BRENDA value of another organism), substrate kcat (DHAP -> GAP) 150 1/s added (Davidi et al. 2016, citing Wierenga et al. 2010); the second product kcat 250 1/s stays. See ~/models/biological-data/kinetic-data/literature-values/README.md
 % Note (2026-11-22): kcat corrections as in model-balancing escherichia-coli_noor_2016_kinetic_data_modified.tsv (old BRENDA label swap): product kcat of ICD (30), PDH (0.077), ZWF (571), PGD (98) removed (forward values); TAL substrate kcat 6.44 moved to the product kcat; TIM substrate kcat 4500 (measured GAP -> DHAP) moved to a second product kcat row besides 250. See ~/models/biological-data/kinetic-data/literature-values/README.md (TIM)
 !QuantityType	!Reaction:SBML:reaction:id	!Compound:SBML:species:id	!Mean	!Unit	!Reaction:Identifiers:kegg.reaction	!Compound:Identifiers:kegg.compound	!Std
 equilibrium constant	PTS_RPTSsy		57262184	dimensionless	RPTSsy		nan
@@ -35,7 +36,7 @@ catalytic rate constant geometric mean	PTS_RPTSsy		nan	1/s	RPTSsy		nan
 catalytic rate constant geometric mean	PGI_R02740		nan	1/s	R02740		nan
 catalytic rate constant geometric mean	PFK_R04779		nan	1/s	R04779		nan
 catalytic rate constant geometric mean	ALD_R01070		nan	1/s	R01070		nan
-catalytic rate constant geometric mean	TIM_R01015		1060.6602	1/s	["R01015","orientation-reversed"]		nan
+catalytic rate constant geometric mean	TIM_R01015		474.34	1/s	["R01015","orientation-reversed"]		nan
 catalytic rate constant geometric mean	GAP_R01061		172.08719	1/s	R01061		nan
 catalytic rate constant geometric mean	PGK_R01512		236.52354	1/s	["R01512","orientation-reversed"]		nan
 catalytic rate constant geometric mean	PGM_R01518		117.66974	1/s	["R01518","orientation-reversed"]		nan
@@ -172,7 +173,7 @@ substrate catalytic rate constant	PTS_RPTSsy		15	1/s	RPTSsy		nan
 substrate catalytic rate constant	PGI_R02740		125.62172	1/s	R02740		nan
 substrate catalytic rate constant	PFK_R04779		41.75	1/s	R04779		nan
 substrate catalytic rate constant	ALD_R01070		nan	1/s	R01070		nan
-substrate catalytic rate constant	TIM_R01015		NaN	1/s	["R01015","orientation-reversed"]		nan
+substrate catalytic rate constant	TIM_R01015		150	1/s	["R01015","orientation-reversed"]		nan
 substrate catalytic rate constant	GAP_R01061		134	1/s	R01061		nan
 substrate catalytic rate constant	PGK_R01512		67.158925	1/s	["R01512","orientation-reversed"]		nan
 substrate catalytic rate constant	PGM_R01518		530	1/s	["R01518","orientation-reversed"]		nan
@@ -203,7 +204,7 @@ product catalytic rate constant	PGI_R02740		nan	1/s	R02740		nan
 product catalytic rate constant	PFK_R04779		nan	1/s	R04779		nan
 product catalytic rate constant	ALD_R01070		nan	1/s	R01070		nan
 product catalytic rate constant	TIM_R01015		250	1/s	["R01015","orientation-reversed"]		nan
-product catalytic rate constant	TIM_R01015		4500	1/s	["R01015","orientation-reversed"]		nan
+product catalytic rate constant	TIM_R01015		9000	1/s	["R01015","orientation-reversed"]		nan
 product catalytic rate constant	GAP_R01061		221	1/s	R01061		nan
 product catalytic rate constant	PGK_R01512		833	1/s	["R01512","orientation-reversed"]		nan
 product catalytic rate constant	PGM_R01518		26.124843	1/s	["R01518","orientation-reversed"]		nan
