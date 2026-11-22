@@ -4,6 +4,8 @@ Version numbers have the form MAJOR.MINOR.PATCH. MAJOR changes when existing cal
 
 ## 1.0.0 (not released yet)
 
+- New option `repeated_values_mean` (2026-11-22; Config file, passed to mnt `kinetic_data_load`): repeated data values for the same model element are combined by their geometric mean (`geometric`, default; needs mnt with this option) or, as before, by the arithmetic mean of their medians (`arithmetic`, to reproduce older results). Results change for data files with repeated values (e.g. `pfk_data.tsv`, the E. coli Noor 2016 data)
+- E. coli Noor 2016 data (`resources/models/escherichia-coli_noor_2016/escherichia-coli_noor_2016_data.tsv` and the model file `escherichia-coli_noor_2016.tsv`, 2026-11-22): kcat values in the wrong slot corrected as in the model balancing package (old BRENDA label swap): product kcat of ICD, PDH, ZWF, PGD removed (forward values), TAL substrate kcat moved to the product kcat, TIM substrate kcat 4500 (GAP -> DHAP) moved to a second product kcat row
 - The file of balanced parameters (`<output_file>_balanced_parameters.tsv`) is an SBtab document (2026-11-22): table `Parameter` (balanced parameters, first table: readers that take the first table still work), the prior table used (`PriorTable`) and the options (`OptionsPB`, also still written to `_options.tsv`). The table `Parameter` states the prior table in its attributes `PriorTable`, `PriorTableVersion`, `PriorTableChecksum`. Needs mnt with `mnt_prior_provenance`
 
 - Default bounds of equilibrium constants (Config options `Keq_lower`, `Keq_upper`) widened from 1e-5 .. 1e5 to 1e-8 .. 1e8,

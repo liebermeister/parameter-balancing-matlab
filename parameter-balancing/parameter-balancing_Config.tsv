@@ -45,6 +45,7 @@ use_python_version_defaults	0	Change default settings to obtain the same results
 run_variability_analysis	1	Run variability analysis based on the constraints
 write_log_file	0	Write log file
 enforce_ranges	0	Enforce feasible ranges when loading kinetic data
+repeated_values_mean	geometric	How repeated data values for the same model element (several rows in a data table) are combined: geometric (multiplicative quantities by their geometric mean; since 2026-11-22) or arithmetic (arithmetic mean of the medians, as before 2026-11-22; only to reproduce old results); see kinetic_data_load
 data_table_id		TableID of the data table (needed only if the data file contains several tables)
 flag_check	1	Check results and show diagnostic plots
 fix_irreversible_reactions	0	After balancing, set kcat values of supposedly irreversible reactions to 0

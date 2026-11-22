@@ -99,7 +99,12 @@ if pb_options.verbose,
   end
 end
 
-kinetic_data = kinetic_data_load(data_quantities, parameter_prior, network, data_file, struct('use_sbml_ids', pb_options.use_sbml_ids, 'use_kegg_ids', pb_options.use_kegg_ids, 'use_python_version_defaults', pb_options.use_python_version_defaults, 'verbose', pb_options.verbose, 'table_id', pb_options.data_table_id, 'enforce_ranges', pb_options.enforce_ranges));
+kinetic_data_options = struct('use_sbml_ids', pb_options.use_sbml_ids, 'use_kegg_ids', pb_options.use_kegg_ids, 'use_python_version_defaults', pb_options.use_python_version_defaults, 'verbose', pb_options.verbose, 'table_id', pb_options.data_table_id, 'enforce_ranges', pb_options.enforce_ranges);
+% added 2026-11-22: how repeated data values are combined ('geometric' by default; 'arithmetic' to reproduce older results)
+if isfield(pb_options, 'repeated_values_mean') && ~isempty(pb_options.repeated_values_mean)
+  kinetic_data_options.repeated_values_mean = pb_options.repeated_values_mean;
+end
+kinetic_data = kinetic_data_load(data_quantities, parameter_prior, network, data_file, kinetic_data_options);
 
 kinetic_data_orig = kinetic_data;
 kinetic_data      = pb_kinetic_data_adjust(kinetic_data, parameter_prior, network, pb_options);
