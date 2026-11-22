@@ -25,6 +25,16 @@ function [balanced_parameters_SBtab, pb_options, network, r_mode, r_orig, kineti
 % 
 % For a usage example, see demo_pb.m
 %
+% Output files (if output_file is given; output_file is used as a basename):
+%   <output_file>_balanced_parameters.tsv  SBtab document: table 'Parameter' (balanced parameters), table
+%                   'PriorTable' (copy of the prior table used) and table 'OptionsPB' (options). The table
+%                   'Parameter' states the prior table in its attributes PriorTable (file name), PriorTableVersion
+%                   (attribute Version of the prior table) and PriorTableChecksum ('sha256:...', SHA-256 checksum of
+%                   the bytes of the prior file, computed automatically; see mnt_prior_provenance)
+%   <output_file>_preprocessed_data.tsv    data used (after preprocessing)
+%   <output_file>_options.tsv              options
+%   <output_file>_samples.tsv              sampled parameter sets (if pb_options.n_samples > 0)
+%
 % Optional arguments can be left empty ('[]')
 
   
@@ -133,8 +143,18 @@ if length(output_file),
   %% save table with preprocessed data
   kinetic_data_save(kinetic_data, network, [output_file '_preprocessed_data.tsv'], [], pb_options.verbose, pb_options.standard_concentration);
 
-  %% save table with balanced parameters
-  sbtab_table_save(balanced_parameters_SBtab,struct('filename',[output_file '_balanced_parameters.tsv']));
+  %% save balanced parameters as an SBtab document (changed 2026-11-22): table 'Parameter' (balanced
+  %% parameters, first table, so readers that take the first table still work), the prior table used
+  %% ('PriorTable'), and the options ('OptionsPB'). The table 'Parameter' states the prior table in its
+  %% attributes PriorTable, PriorTableVersion, PriorTableChecksum (see mnt_prior_provenance)
+  [prior_table, provenance] = mnt_prior_provenance(prior_file);
+  for fn = fieldnames(provenance)'
+    if ~isempty(provenance.(fn{1})), balanced_parameters_SBtab = sbtab_table_add_attribute(balanced_parameters_SBtab, fn{1}, provenance.(fn{1})); end
+  end
+  options_table = options_to_sbtab(pb_options,struct('TableName','Options for parameter balancing','TableID','OptionsPB','Method','parameter-balancing','verbose',0));
+  result_document = sbtab_document_construct(struct('Document','Parameter balancing result'), ...
+                                             {'Parameter','PriorTable','OptionsPB'}, {balanced_parameters_SBtab, prior_table, options_table});
+  sbtab_document_save_to_one(result_document, [output_file '_balanced_parameters.tsv'], 0);
   if pb_options.verbose,
     display(sprintf('\nWriting output SBtab file %s', output_file))
   end

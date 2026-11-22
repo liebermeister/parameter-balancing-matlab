@@ -94,3 +94,7 @@ Bioinformatics 35 (19) 3857.
 Lubitz T., Schulz M., Klipp E., Liebermeister W. (2010)
 Journal of Physical Chemistry B 114(49):16298-16303.
 [https://pubs.acs.org/doi/full/10.1021/jp108764b](https://pubs.acs.org/doi/full/10.1021/jp108764b)
+
+## Which prior table was used (provenance)
+
+The file of balanced parameters (`<name>_balanced_parameters.tsv`) is an SBtab document with the balanced parameters (table `Parameter`), a copy of the prior table used (table `PriorTable`) and the options (table `OptionsPB`). The table `Parameter` states the prior table in its attributes `PriorTable` (file name), `PriorTableVersion` (attribute `Version` of the prior table) and `PriorTableChecksum` (`sha256:...`, the SHA-256 checksum of the bytes of the prior file, computed automatically when the file is written; check by hand with `sha256sum <prior file>`). Any change of the prior file, even of a comment line, changes the checksum.

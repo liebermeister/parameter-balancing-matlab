@@ -17,8 +17,8 @@ kcat_prior_median		Predefined kcat prior median (1/s)
 kcat_prior_log10_std		Predefined kcat prior standard deviation (log10 scale)
 KM_lower		Default lower bound for KM values (mM)
 KM_upper		Default upper bound for KM values (mM)
-Keq_upper	100000	Default upper bound for Keq values
-Keq_lower	1e-05	Default lower bound for Keq values
+Keq_upper	1e8	Default upper bound for Keq values (changed 2026-11-21 from 1e5; same range as the prior table)
+Keq_lower	1e-8	Default lower bound for Keq values (changed 2026-11-21 from 1e-5; same range as the prior table)
 Keq_given		Given Keq values (vector, nr x 1)
 kcat_lower		Default lower bound for kcat values (1/s)
 kcatr_lower		Default lower bound for reverse kcat values (1/s)

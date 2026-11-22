@@ -4,6 +4,10 @@ Version numbers have the form MAJOR.MINOR.PATCH. MAJOR changes when existing cal
 
 ## 1.0.0 (not released yet)
 
+- The file of balanced parameters (`<output_file>_balanced_parameters.tsv`) is an SBtab document (2026-11-22): table `Parameter` (balanced parameters, first table: readers that take the first table still work), the prior table used (`PriorTable`) and the options (`OptionsPB`, also still written to `_options.tsv`). The table `Parameter` states the prior table in its attributes `PriorTable`, `PriorTableVersion`, `PriorTableChecksum`. Needs mnt with `mnt_prior_provenance`
+
+- Default bounds of equilibrium constants (Config options `Keq_lower`, `Keq_upper`) widened from 1e-5 .. 1e5 to 1e-8 .. 1e8,
+  the range of the prior table (the old bounds cut off measured Keq values, e.g. 5.7e7 for the E. coli PTS) (2026-11-21)
 - The file of preprocessed data (`_preprocessed_data.tsv`) is written in the convention of the option `standard_concentration`
 - Standard concentration of thermodynamic quantities: new option `standard_concentration` (Config file; default `1 mM`, as before) for the equilibrium constants, standard chemical potentials and standard reaction Gibbs free energies in the table of balanced parameters (and sampled parameter sets), declared by the table attribute `StandardConcentration`. Prior tables are read in the convention they declare: `pb_task` converts prior means, bounds and pseudo values of Keq, dmu0 and mu0 to 1 mM, used internally (the options `Keq_lower`, `Keq_upper` refer to the convention of the prior table). Data files are converted by mnt `kinetic_data_load`. Needs mnt with `prior_standard_concentration_shift`. All prior tables of these packages declare `1mM`, so results do not change
 - `parameter_balancing` and `parameter_balancing_sbtab` accept SBtab objects instead of files: model (SBtab document object or network struct), data (SBtab table or document object), prior table, and options table (Config table object). Needs mnt with the SBtab object support of `network_import_model` and `kinetic_data_load`
