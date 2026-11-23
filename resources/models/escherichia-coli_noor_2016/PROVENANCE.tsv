@@ -1,0 +1,7 @@
+!!!SBtab Document='Provenance' SBtabVersion='1.1'
+!!SBtab TableID='Provenance' TableType='Provenance' TableName='Provenance of the files in this folder' Convention='sbtab-toolkit provenance'
+!File	!Kind	!MadeBy	!Inputs	!Source	!Date	!Comment
+escherichia-coli_noor_2016_data.tsv	manual			unbalanced kinetic data of Noor E, Flamholz A, Bar-Even A, Davidi D, Milo R, Liebermeister W (2016) PLoS Comput Biol 12:e1005167	2026-11-22	same values as the original version in the enzyme-cost-minimization package; 11 values with lost decimal points (German locale) corrected; orientation and kcat-slot corrections 2026-11-21/22; TIM kcat values of E. coli (250 and 9000 1/s product, 150 1/s substrate; ~/models/biological-data/kinetic-data/literature-values/README.md); see README.md
+escherichia-coli_noor_2016.tsv	manual		escherichia-coli_noor_2016_data.tsv	network (30 reactions) with the kinetic data of Noor E, Flamholz A, Bar-Even A, Davidi D, Milo R, Liebermeister W (2016) PLoS Comput Biol 12:e1005167	2026-11-22	model file: one row per parameter (TIM product kcat 1500 1/s = geometric mean of 250 and 9000 1/s); see README.md
+escherichia-coli_noor_2016.xml	original			Noor E, Flamholz A, Bar-Even A, Davidi D, Milo R, Liebermeister W (2016) PLoS Comput Biol 12:e1005167		network structure (SBML)
+README*	manual					documentation
