@@ -277,7 +277,7 @@ equilibrium constant	vPGK	nan	0.0004	nan	dimensionless	nan	R01512	nan	NIST
 equilibrium constant	vPGK	nan	0.000529	nan	dimensionless	nan	R01512	nan	NIST
 equilibrium constant	vPGK	nan	0.000548	nan	dimensionless	nan	R01512	nan	NIST
 equilibrium constant	vPGK	nan	0.000549	nan	dimensionless	nan	R01512	nan	NIST
-equilibrium constant	vPGK	nan	0.00008	nan	nan	nan	R01512	nan	NIST
+equilibrium constant	vPGK	nan	0.00008	nan	dimensionless	nan	R01512	nan	NIST
 Michaelis constant	vPGK	ATP	0.04	nan	mM	Saccharomyces cerevisiae	R01512	C00002	Brenda
 Michaelis constant	vPGK	ADP	0.2	nan	mM	Saccharomyces cerevisiae	R01512	C00008	Brenda
 Michaelis constant	vPGK	P3G	2.5	nan	mM	Saccharomyces cerevisiae	R01512	C00197	Brenda

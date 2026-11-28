@@ -41,6 +41,7 @@ pb_options.A_fix   = nan * ones(nr,1);
 pb_options.A_lower = nan * ones(nr,1);
 pb_options.A_upper = nan * ones(nr,1);
 pb_options.v = v;
+pb_options.data_refer_to_molar = 0;   % default (was missing before 2026-11-28)
 
 options = join_struct(pb_options,options);
 
@@ -146,6 +147,11 @@ end
 % ------------------------------------------------------------------------
 % Adjust kinetic data
 
+if options.data_refer_to_molar && ischar(kinetic_data_file),
+  % data from a file are converted by kinetic_data_load (column Unit, attribute StandardConcentration), so a
+  % second conversion would be wrong (before 2026-11-28, values were converted twice)
+  error('Option data_refer_to_molar applies only to data given as a struct; data files declare their units (column Unit) and standard concentration (table attribute StandardConcentration), and are converted to mM automatically');
+end
 if options.data_refer_to_molar,
   ind_cor = setdiff(1:nm,options.ind_water);
   kinetic_data.mu0.median(ind_cor)  = kinetic_data.mu0.median(ind_cor) - RT * log(1000); 

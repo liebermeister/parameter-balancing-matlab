@@ -72,7 +72,8 @@ function options = parameter_balancing_options()
 %   options.ind_water                   indices of metabolites representing water
 %   options.set_water_conc_to_one       flag: preprocessing: set water concentration to 1 and remove it
 %                                       from the stoichiometric matrix
-%   options.data_refer_to_molar         flag: concentrations in molar (default: millimolar)
+%   options.data_refer_to_molar         flag: concentrations in molar (default: millimolar); only for data given
+%                                       as a struct (data files declare their units; with a file, the flag gives an error)
 %   options.A_max                       A upper bound (kJ/mol)
 %   options.A_min                       A lower bound (kJ/mol)
 %   options.A_fix                       fixed A values (vector)
